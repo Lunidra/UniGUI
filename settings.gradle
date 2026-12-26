@@ -27,7 +27,7 @@ stonecutter {
     centralScript = 'build.gradle'
 
     create(minecraftProject) {
-        versions '1.20.1', '1.21.1', '26.1.2', '26.2', '26.3'
+        versions '1.20.1', '1.21.1', '26.1.2', '26.2', '26.3', '26.4.1'
         vcsVersion = '1.20.1'
     }
 }
@@ -53,7 +53,9 @@ def modulesByMinecraftVersion = [
         // Forge — ForgeGradle 7 (Loom не поддерживает Forge без обфускации).
         '26.1.2': ['common', 'fabric', 'neoforge', 'forge'],
         '26.2': ['common', 'fabric', 'neoforge', 'forge'],
-        '26.3': ['common', 'fabric', 'neoforge', 'forge']
+        '26.3': ['common', 'fabric', 'neoforge', 'forge'],
+        // 26.4.1: UniGUI compatibility is initially targeted at Fabric; other loaders remain disabled.
+        '26.4.1': ['common', 'fabric']
 ]
 
 modulesByMinecraftVersion.each { minecraftVersion, modules ->

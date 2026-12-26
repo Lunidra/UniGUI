@@ -23,7 +23,7 @@ sourceSets {
         if (!unobfuscated) {
             java.srcDir "src/main/java-legacy"
         }
-        if (versionProject.minecraft_version != '26.3') {
+        if (!versionProperty('uses_sdl3')?.toString()?.toBoolean()) {
             java.srcDir "src/main/java-glfw"
         }
     }
